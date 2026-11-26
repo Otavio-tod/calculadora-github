@@ -38,7 +38,8 @@ void ler_numero(int *destino)
     while (scanf("%d", destino) != 1)
     {
         printf("\n[ERRO] Entrada invalida! Digite apenas numeros.\n");
-        while (getchar() != '\n');
+        while (getchar() != '\n')
+            ;
         printf("Tente de novo: ");
     }
 }
@@ -66,7 +67,8 @@ int main(void)
         if (scanf("%d", &opcao) != 1)
         {
             printf("\n[ERRO] Entrada invalida! Digite apenas numeros.\n");
-            while (getchar() != '\n');
+            while (getchar() != '\n')
+                ;
 
             opcao = 0;
             continue;
@@ -74,6 +76,10 @@ int main(void)
 
         if (opcao != 8)
         {
+            if (opcao < 1 || opcao > 7)
+            {
+                printf("\n[ERRO] Opcao invalida!\n");
+            }
             if (opcao == 1)
             {
                 int num1, num2;
@@ -130,7 +136,7 @@ int main(void)
                 ler_numero(&num1);
                 if (num1 < 0)
                 {
-                     deu_certo = 0;
+                    deu_certo = 0;
                     printf("\nERRO, NAO EXISTE RAIZ QUADRADA REAL DE NUMERO NEGATIVO\n");
                 }
                 else
