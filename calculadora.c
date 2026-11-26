@@ -38,11 +38,19 @@ void ler_numero(int *destino)
     while (scanf("%d", destino) != 1)
     {
         printf("\n[ERRO] Entrada invalida! Digite apenas numeros.\n");
-        while (getchar() != '\n')
-            ;
+        while (getchar() != '\n');
         printf("Tente de novo: ");
     }
 }
+
+void ler_dois_numeros(int *a, int *b)
+{
+    printf("Digite o primeiro numero: ");
+    ler_numero(a);
+    printf("Digite o segundo numero: ");
+    ler_numero(b);
+}
+
 float historico[10];
 int total_operacoes = 0;
 
@@ -67,8 +75,7 @@ int main(void)
         if (scanf("%d", &opcao) != 1)
         {
             printf("\n[ERRO] Entrada invalida! Digite apenas numeros.\n");
-            while (getchar() != '\n')
-                ;
+            while (getchar() != '\n');
 
             opcao = 0;
             continue;
@@ -83,10 +90,7 @@ int main(void)
             if (opcao == 1)
             {
                 int num1, num2;
-                printf("Digite o primeiro numero: ");
-                ler_numero(&num1);
-                printf("Digite o segundo numero: ");
-                ler_numero(&num2);
+                ler_dois_numeros(&num1, &num2);
                 // soma
                 resultado_geral = soma(num1, num2);
                 printf("Resultado: %.2f\n", resultado_geral);
@@ -94,30 +98,21 @@ int main(void)
             else if (opcao == 2)
             {
                 int num1, num2;
-                printf("Digite o primeiro numero: ");
-                ler_numero(&num1);
-                printf("Digite o segundo numero: ");
-                ler_numero(&num2);
+                ler_dois_numeros(&num1, &num2);
                 resultado_geral = subtracao(num1, num2);
                 printf("Resultado: %.2f\n", resultado_geral);
             }
             else if (opcao == 3)
             {
                 int num1, num2;
-                printf("Digite o primeiro numero: ");
-                ler_numero(&num1);
-                printf("Digite o segundo numero: ");
-                ler_numero(&num2);
+                ler_dois_numeros(&num1, &num2);
                 resultado_geral = multiplicar(num1, num2);
                 printf("Resultado: %.2f\n", resultado_geral);
             }
             else if (opcao == 4)
             {
                 int num1, num2;
-                printf("Digite o primeiro numero: ");
-                ler_numero(&num1);
-                printf("Digite o segundo numero: ");
-                ler_numero(&num2);
+                ler_dois_numeros(&num1, &num2);
                 if (num2 == 0)
                 {
                     deu_certo = 0;
@@ -148,10 +143,7 @@ int main(void)
             else if (opcao == 6)
             {
                 int num1, num2;
-                printf("Digite o primeiro numero: ");
-                ler_numero(&num1);
-                printf("Digite o segundo numero: ");
-                ler_numero(&num2);
+                ler_dois_numeros(&num1, &num2);
                 resultado_geral = potencia(num1, num2);
                 printf("Resultado: %.2f\n", resultado_geral);
             }
