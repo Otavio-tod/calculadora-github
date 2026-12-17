@@ -27,7 +27,7 @@ float potencia(float base, int expoente)
 {
     float resultado = 1;
     int expoente_negativo = 0;
-     if (expoente < 0)
+    if (expoente < 0)
     {
         expoente = expoente * -1;
         expoente_negativo = 1;
@@ -38,7 +38,7 @@ float potencia(float base, int expoente)
     }
     if (expoente_negativo == 1)
     {
-     resultado = 1 / resultado;
+        resultado = 1 / resultado;
     }
     return resultado;
 }
@@ -169,7 +169,11 @@ int main(void)
                 }
                 else
                 {
-                    printf("\n[AVISO] Historico cheio! Resultado nao salvo.\n");
+                    for (int i = 0; i <= 8; i++)
+                    {
+                        historico[i] = historico[i + 1];
+                    }
+                    historico[9] = resultado_geral;
                 }
             }
             // --- 2\. EXIBIR O HISTÓRICO (Opção 7) ---
