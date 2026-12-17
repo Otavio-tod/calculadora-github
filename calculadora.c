@@ -1,29 +1,29 @@
 #include <stdio.h>
 #include <math.h>
 
-int soma(int a, int b) // função de soma
+float soma(float a, float b) // função de soma
 {
-    int soma_valor = a + b;
+    float soma_valor = a + b;
     return soma_valor;
 }
 
-int subtracao(int a, int b) // função de subtração
+float subtracao(float a, float b) // função de subtração
 {
-    int sub_valor = a - b;
+    float sub_valor = a - b;
     return sub_valor;
 }
 
-int multiplicar(int a, int b) // função de multiplicação
+float multiplicar(float a, float b) // função de multiplicação
 {
-    int mult_valor = a * b;
+    float mult_valor = a * b;
     return mult_valor;
 }
-float dividir(int a, int b) // função de divisão
+float dividir(float a, float b) // função de divisão
 {
     float div_valor = (float)a / b;
     return div_valor;
 }
-float potencia(int base, int expoente)
+float potencia(float base, int expoente)
 {
     float resultado = 1;
     int expoente_negativo = 0;
@@ -43,9 +43,9 @@ float potencia(int base, int expoente)
     return resultado;
 }
 
-void ler_numero(int *destino)
+void ler_numero(float *destino)
 {
-    while (scanf("%d", destino) != 1)
+    while (scanf("%f", destino) != 1)
     {
         printf("\n[ERRO] Entrada invalida! Digite apenas numeros.\n");
         while (getchar() != '\n')
@@ -54,7 +54,7 @@ void ler_numero(int *destino)
     }
 }
 
-void ler_dois_numeros(int *a, int *b)
+void ler_dois_numeros(float *a, float *b)
 {
     printf("Digite o primeiro numero: ");
     ler_numero(a);
@@ -101,7 +101,7 @@ int main(void)
             }
             if (opcao == 1)
             {
-                int num1, num2;
+                float num1, num2;
                 ler_dois_numeros(&num1, &num2);
                 // soma
                 resultado_geral = soma(num1, num2);
@@ -109,21 +109,21 @@ int main(void)
             }
             else if (opcao == 2)
             {
-                int num1, num2;
+                float num1, num2;
                 ler_dois_numeros(&num1, &num2);
                 resultado_geral = subtracao(num1, num2);
                 printf("Resultado: %.2f\n", resultado_geral);
             }
             else if (opcao == 3)
             {
-                int num1, num2;
+                float num1, num2;
                 ler_dois_numeros(&num1, &num2);
                 resultado_geral = multiplicar(num1, num2);
                 printf("Resultado: %.2f\n", resultado_geral);
             }
             else if (opcao == 4)
             {
-                int num1, num2;
+                float num1, num2;
                 ler_dois_numeros(&num1, &num2);
                 if (num2 == 0)
                 {
@@ -138,7 +138,7 @@ int main(void)
             }
             else if (opcao == 5)
             {
-                int num1;
+                float num1;
                 printf("Digite o numero: ");
                 ler_numero(&num1);
                 if (num1 < 0)
@@ -154,7 +154,7 @@ int main(void)
             }
             else if (opcao == 6)
             {
-                int num1, num2;
+                float num1, num2;
                 ler_dois_numeros(&num1, &num2);
                 resultado_geral = potencia(num1, num2);
                 printf("Resultado: %.2f\n", resultado_geral);
