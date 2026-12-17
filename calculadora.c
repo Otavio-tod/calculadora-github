@@ -23,12 +23,22 @@ float dividir(int a, int b) // função de divisão
     float div_valor = (float)a / b;
     return div_valor;
 }
-int potencia(int base, int expoente)
+float potencia(int base, int expoente)
 {
-    int resultado = 1;
+    float resultado = 1;
+    int expoente_negativo = 0;
+     if (expoente < 0)
+    {
+        expoente = expoente * -1;
+        expoente_negativo = 1;
+    }
     for (int i = 1; i <= expoente; i++)
     {
         resultado = resultado * base;
+    }
+    if (expoente_negativo == 1)
+    {
+     resultado = 1 / resultado;
     }
     return resultado;
 }
@@ -38,7 +48,8 @@ void ler_numero(int *destino)
     while (scanf("%d", destino) != 1)
     {
         printf("\n[ERRO] Entrada invalida! Digite apenas numeros.\n");
-        while (getchar() != '\n');
+        while (getchar() != '\n')
+            ;
         printf("Tente de novo: ");
     }
 }
@@ -75,7 +86,8 @@ int main(void)
         if (scanf("%d", &opcao) != 1)
         {
             printf("\n[ERRO] Entrada invalida! Digite apenas numeros.\n");
-            while (getchar() != '\n');
+            while (getchar() != '\n')
+                ;
 
             opcao = 0;
             continue;
